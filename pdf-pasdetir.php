@@ -22,7 +22,8 @@
  *
  * Page 1 : le plan. Page suivante : l'affectation des cibles de qualification
  * (équipes A et B de chaque cible, archers, blason). Avec des départs
- * (configuration, étape 2), un plan par départ : chacun réutilise le pas de tir.
+ * (configuration, étape 2), un plan par départ : chacun réutilise le pas de tir ;
+ * ?dep=N n'imprime que celui du départ N (page Greffe).
  */
 require_once __DIR__ . '/lib/boot.php';
 require_once __DIR__ . '/lib/qualif.php';
@@ -145,6 +146,9 @@ $depMap = tdm_departs_map();
 $sessions = tdm_qualif_sessions();
 $groups = [];
 foreach ($events as $code => $ev) $groups[$depMap ? tdm_event_session($code) : 0][] = $code;
+// ?dep=N (page Greffe) : le plan de ce départ seulement, s'il existe.
+$onlyDep = intval($_GET['dep'] ?? 0);
+if ($onlyDep && isset($groups[$onlyDep])) $groups = [$onlyDep => $groups[$onlyDep]];
 ksort($groups);
 
 $faces = [];       // EnId => nom du blason

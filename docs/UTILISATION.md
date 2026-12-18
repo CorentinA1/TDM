@@ -11,7 +11,7 @@ Chaque page du module rappelle en tête son rôle et ses étapes.
 |---|---|---|
 | 1 | Configuration | Préparer la compétition pour le TDM. |
 | 2 | Composition des équipes | Former les équipes femme + homme du même club. |
-| 3 | Greffe | Imprimer la feuille de greffe, la liste des archers et des équipes inscrites. |
+| 3 | Greffe | Imprimer la feuille de greffe, les participants par club, la liste des archers et des équipes inscrites, le plan du pas de tir. |
 | 4 | Qualifications | Attribuer les cibles, imprimer, saisir les scores par équipe (feuille papier ou Scorekeeper). |
 | 5 | Répartition des poules | Voir comment la qualification remplit les poules. |
 | 6 | Validation qualif → poules | Page IANSEO : départager les égalités et remplir les poules. |
@@ -92,16 +92,31 @@ Une équipe = **une femme et un homme du même club**, dans la même catégorie.
 
 ## 3. Greffe
 
-Les impressions utiles à l'accueil des archers et pendant le concours, pour toute la compétition ou pour un départ :
+Les impressions utiles à l'accueil des archers et pendant le concours. S'il y a plusieurs départs, chaque édition se
+fait pour tous les départs ensemble, pour un seul départ, ou départ par départ (chacun sur sa page, avec sa propre
+numérotation).
 
-- **Feuille de greffe** : par club, les équipes et leurs archers (licence, départ, cible), avec une case « Payé »
-  à cocher au règlement de l'inscription. Les archers sans équipe sont en fin de club.
+- **Feuille de greffe** : une ligne par équipe (ses deux archers, licences, cible), regroupée par club ou par
+  catégorie, avec une colonne par moyen de paiement (espèces, chèque, CB, virement, exonéré) à cocher au règlement de
+  l'inscription. Un club qui règle pour toutes ses équipes : cochez chacune. Les archers sans équipe ferment leur groupe.
+- **Participants par club** : présentation aérée, avec le logo du club (celui des feuilles de marque d'IANSEO) ; ses
+  équipes, leurs archers, la cible et le blason (« 60 », « 40 », « T40 (CO) ») ; total par catégorie en fin de
+  document. Option « une page par club », pour la remettre à chaque club.
 - **Liste des archers** : ordre alphabétique, avec licence, club, catégorie, équipe et cible.
 - **Équipes inscrites** : par catégorie, avec n° d'agrément, archers et licences, départ et cible.
+- **Plan du pas de tir** : les blasons à poser sur chaque cible (équipe A à gauche, B à droite), puis l'affectation
+  des cibles ; pour tous les départs ou pour un seul.
 - **Listes de base d'IANSEO** (une ligne par archer) : par départ et cible, par club, alphabétique, par catégorie,
   contrôle des inscriptions.
 
 La page rappelle aussi le nombre d'archers et d'équipes par catégorie, et signale les archers sans équipe.
+
+**Avec le module ENGAGEMENT (Greffe)** : s'il est installé et que vous y avez saisi les prix de la manche (Greffe →
+Tarifs, cadre « Manche du Trophée des Mixtes »), c'est lui qui encaisse les inscriptions, équipe par équipe ou pour
+tout un club (Greffe → Paiements). La page Greffe de TDM l'indique et compte les équipes réglées ; la feuille de greffe
+ajoute une colonne **Reste** (montant encore dû, « Réglé » ou « Exonéré ») et la date de chaque règlement dans la
+colonne de son moyen. Option « Seulement celles qui doivent encore » pour la table de greffe. Les deux modules
+restent indépendants : sans ENGAGEMENT, la feuille se coche à la main comme avant.
 
 ## 4. Qualifications
 

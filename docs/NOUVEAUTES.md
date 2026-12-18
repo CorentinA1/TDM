@@ -1,5 +1,18 @@
 # Nouveautés de chaque version
 
+## 1.5.0
+
+- **Greffe, feuille de greffe refaite** : une ligne par équipe, une colonne par moyen de paiement à cocher (espèces,
+  chèque, CB, virement, exonéré), regroupée par club ou par catégorie.
+- **Greffe, nouvelle liste « Participants par club »** : logo du club, équipes, archers, cible et blason ; une page par
+  club en option, pour la remettre à chaque club.
+- **Greffe, choix du départ** pour chaque édition : tous ensemble, un seul, ou chacun sur sa page.
+- **Greffe, plan du pas de tir** (blasons à poser, affectation des cibles), pour tous les départs ou pour un seul.
+- **Lien avec le module ENGAGEMENT (Greffe)**, s'il est installé : ENGAGEMENT gère alors les inscriptions de la manche
+  par équipe (un prix par catégorie d'équipe, règlement par équipe ou pour tout un club, reçus, bilan). La feuille de
+  greffe de TDM indique pour chaque équipe le reste à régler et la date de son règlement dans la colonne du moyen ; option
+  « seulement celles qui doivent encore ». Sans ENGAGEMENT, rien ne change : la feuille reste à cocher à la main.
+
 ## 1.4.2
 
 - **Pastille de mise à jour orange**, moins alarmante que le rouge.
