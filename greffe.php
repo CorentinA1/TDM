@@ -15,6 +15,10 @@ tdm_require(AclParticipants, AclReadOnly);
 $data = tdm_greffe_data();
 // Module ENGAGEMENT installé et gérant la manche par équipe : paiements (null sinon).
 $payments = tdm_greffe_payments();
+// Tarifs d'inscription, en lecture seule : ils se saisissent dans ENGAGEMENT.
+$engInstalled = is_file(dirname(__DIR__) . '/ENGAGEMENT/version.json');
+$prices = tdm_greffe_prices($payments);
+$engRoot = $CFG->ROOT_DIR . 'Modules/Custom/ENGAGEMENT/';
 $paid = $payments === null ? 0 : count(array_filter($payments, fn($p) => $p['left'] <= 0));
 $archers = $data['archers'];
 $byCat = [];
@@ -64,6 +68,39 @@ $depSelect = function ($each) use ($data) {
     ], 'Toutes les listes existent pour l\'ensemble de la compétition ou pour un seul départ.') ?>
 
     <div class="card">
+        <h3>Tarif d'inscription par équipe <?php if ($engInstalled): ?><span class="tag">Lecture seule</span><?php endif; ?></h3>
+        <div>
+            <?php if (!$engInstalled): ?>
+                <p class="help">La gestion des tarifs et des paiements se fait avec le module <b>ENGAGEMENT</b> (Greffe), qui n'est pas
+                    installé. Il est facultatif : sans lui, la feuille de greffe se coche à la main.</p>
+                <div class="shortcuts"><a href="<?= tdm_h(TDM_ENGAGEMENT_URL) ?>" target="_blank" rel="noopener">Installer le module ENGAGEMENT (GitHub)</a></div>
+            <?php else: ?>
+                <?php if ($prices !== null): ?>
+                <div class="counts">
+                    <?php foreach ($prices as $c => $price): ?>
+                    <span><?= tdm_h(TDM_CATEGORIES[$c]['name'] ?? $c) ?> : <b><?= $price === null ? '—' : number_format($price, 2, ',', ' ') . ' €' ?></b></span>
+                    <?php endforeach; ?>
+                </div>
+                <?php endif; ?>
+                <p class="help">La gestion des tarifs et des paiements se fait avec le module <b>ENGAGEMENT</b> (Greffe).
+                    <?php if ($prices === null): ?>
+                        Aucun tarif par équipe pour l'instant : saisissez-le dans sa page Tarifs, cadre « Manche du Trophée des Mixtes »
+                        (visible une fois les épreuves TDM créées ; la case « inscription par équipe » doit être cochée).
+                    <?php elseif (in_array(null, $prices, true)): ?>
+                        « — » : tarif non saisi<?= tdm_greffe_eng_api() < 2 ? ', ou aucune équipe dans la catégorie' : '' ?>.
+                    <?php endif; ?>
+                    <?php if ($payments !== null): ?>
+                        La feuille de greffe indique le reste à régler et la date de chaque règlement.
+                    <?php endif; ?></p>
+                <div class="shortcuts">
+                    <a href="<?= tdm_h($engRoot . 'tarifs.php') ?>">Modifier les tarifs</a>
+                    <a href="<?= tdm_h($engRoot . 'paiements.php') ?>">Encaisser (Paiements)</a>
+                </div>
+            <?php endif; ?>
+        </div>
+    </div>
+
+    <div class="card">
         <h3>Inscrits</h3>
         <div>
             <div class="counts">
@@ -72,11 +109,6 @@ $depSelect = function ($each) use ($data) {
                 <?php foreach ($byCat as $c => $n): ?><span><?= tdm_h(TDM_CATEGORIES[$c]['name']) ?> : <b><?= $n ?></b></span><?php endforeach; ?>
                 <?php if ($payments !== null): ?><span>Réglées : <b><?= $paid ?></b> / <?= count($data['teams']) ?></span><?php endif; ?>
             </div>
-            <?php if ($payments !== null): ?>
-                <div class="msg ok">Les paiements sont tenus par le module <b>ENGAGEMENT</b> (inscription par équipe) : la feuille de
-                    greffe indique le reste à régler et la date de chaque règlement.
-                    <a href="<?= tdm_h($CFG->ROOT_DIR . 'Modules/Custom/ENGAGEMENT/paiements.php') ?>">Encaisser (Paiements)</a></div>
-            <?php endif; ?>
             <?php if ($noTeam): ?>
                 <div class="msg warn"><?= count($noTeam) ?> archer(s) sans équipe : ils figurent en fin de club sur la feuille de greffe.
                     <a href="<?= tdm_h($TDM_ROOT . 'equipes.php') ?>">Composer les équipes</a></div>

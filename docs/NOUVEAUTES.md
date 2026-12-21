@@ -1,5 +1,10 @@
 # Nouveautés de chaque version
 
+## 1.5.1
+
+- **Greffe, tarif d'inscription par équipe** en haut de la page, en lecture seule : le prix de chaque catégorie, lu dans
+  le module ENGAGEMENT (Greffe), où se fait la gestion des tarifs. S'il n'est pas installé, lien GitHub pour l'installer.
+
 ## 1.5.0
 
 - **Greffe, feuille de greffe refaite** : une ligne par équipe, une colonne par moyen de paiement à cocher (espèces,

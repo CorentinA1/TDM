@@ -254,6 +254,45 @@ function tdm_team_key($cat, $clubCode, $coId, $sub)
     return mb_substr('T-' . $cat . '-' . $club . '-' . max(1, (int) $sub), 0, 25);
 }
 
+/** Dépôt public du module ENGAGEMENT (Greffe), pour l'installer. */
+const TDM_ENGAGEMENT_URL = 'https://github.com/CorentinA1/GreffeModuleIanseo';
+
+/** Version de l'interface du module ENGAGEMENT, chargée au passage ; 0 s'il n'est pas installé (ou trop ancien). */
+function tdm_greffe_eng_api()
+{
+    global $CFG;
+    $f = dirname(__DIR__, 2) . '/ENGAGEMENT/lib/api.php';
+    if (!is_file($f)) return 0;
+    require_once $f;
+    return function_exists('eng_api_version') ? (int) eng_api_version() : 0;
+}
+
+/**
+ * Prix d'inscription d'une équipe, par catégorie, lus dans le module ENGAGEMENT (jamais modifiés ici).
+ * Interface 1 (ENGAGEMENT 1.10.0) : pas de lecture des prix, on les déduit du dû des équipes déjà composées.
+ *
+ * @param array|null $payments tdm_greffe_payments().
+ * @return array|null null si l'inscription par équipe n'y est pas active ; sinon catégorie => prix ou null (inconnu).
+ */
+function tdm_greffe_prices($payments)
+{
+    global $TDM_TOUR;
+    $api = tdm_greffe_eng_api();
+    if ($api >= 2) return eng_api_team_prices($TDM_TOUR);
+    return $api === 1 && $payments !== null ? tdm_greffe_prices_from_due($payments) : null;
+}
+
+/** Prix par catégorie d'après le dû des équipes (clé « T-<catégorie>-… ») ; null sans équipe ou sans dû. Fonction pure. */
+function tdm_greffe_prices_from_due(array $payments)
+{
+    $out = array_fill_keys(array_keys(TDM_CATEGORIES), null);
+    foreach ($payments as $key => $p) {
+        $cat = explode('-', (string) $key)[1] ?? '';
+        if (array_key_exists($cat, $out) && $p['due'] > 0) $out[$cat] = (float) $p['due'];
+    }
+    return $out;
+}
+
 /**
  * Paiements des équipes tenus par le module ENGAGEMENT (gestion des inscriptions), s'il est installé, en version
  * compatible, et s'il gère cette manche par équipe. Le module n'est pas obligatoire.
@@ -263,11 +302,8 @@ function tdm_team_key($cat, $clubCode, $coId, $sub)
  */
 function tdm_greffe_payments()
 {
-    global $TDM_TOUR, $CFG;
-    $f = dirname(__DIR__, 2) . '/ENGAGEMENT/lib/api.php';
-    if (!is_file($f)) return null;
-    require_once $f;
-    if (!function_exists('eng_api_version') || eng_api_version() < 1) return null;
+    global $TDM_TOUR;
+    if (tdm_greffe_eng_api() < 1) return null;
     return eng_api_team_payments($TDM_TOUR);
 }
 

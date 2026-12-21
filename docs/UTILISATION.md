@@ -109,6 +109,10 @@ numérotation).
 - **Listes de base d'IANSEO** (une ligne par archer) : par départ et cible, par club, alphabétique, par catégorie,
   contrôle des inscriptions.
 
+En haut de la page, le **tarif d'inscription par équipe** de chaque catégorie, en lecture seule : il vient du module
+ENGAGEMENT (Greffe), où il se saisit. Si ce module n'est pas installé, un lien mène à sa page GitHub
+(https://github.com/CorentinA1/GreffeModuleIanseo).
+
 La page rappelle aussi le nombre d'archers et d'équipes par catégorie, et signale les archers sans équipe.
 
 **Avec le module ENGAGEMENT (Greffe)** : s'il est installé et que vous y avez saisi les prix de la manche (Greffe →
