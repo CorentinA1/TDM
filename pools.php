@@ -75,7 +75,7 @@ echo tdm_styles();
 <style>
 #tdm .pools { display:flex; flex-wrap:wrap; gap:14px; }
 #tdm .pool { flex:1 1 300px; max-width:520px; border:1px solid var(--bord); border-radius:6px; }
-#tdm .pool h4 { margin:0; padding:6px 10px; background:var(--bleu-clair); color:var(--bleu-fonce);
+#tdm .pool h4 { margin:0; padding:6px 10px; background:var(--teinte); color:var(--bleu-fonce);
                 font-size:13px; display:flex; justify-content:space-between; gap:8px; }
 #tdm .pool h4 small { font-weight:normal; color:var(--gris); }
 #tdm .pool table.list td, #tdm .pool table.list th { padding:3px 8px; }

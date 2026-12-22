@@ -182,11 +182,12 @@ function tdm_styles()
     /* Couleurs : variables IANSEO (Common/Styles/colors.css), redéfinies par le module THEME pour chaque palette
        et pour le mode sombre. États : --text-success / --text-danger / --text-warning mêlées à --black (texte) ou à
        --row-background (fonds), lisibles dans les deux modes. Seul le rose TDM (identité du trophée) reste fixe. */
-    --bleu:var(--header-dark); --sur-bleu:var(--row-main-text); --bleu-fonce:var(--main-text); --bleu-clair:var(--table-background);
-    --bleu-survol:color-mix(in srgb, var(--header-dark) 82%, var(--black)); --lien:var(--thm-link, var(--header-dark));
+    --bleu:var(--header-td, var(--header-dark)); --bandeau:var(--header-background, var(--header-dark));
+    --teinte:color-mix(in srgb, var(--thm-link, var(--header-dark)) 9%, var(--row-background)); --sur-bleu:var(--row-main-text); --bleu-fonce:var(--main-text); --bleu-clair:var(--table-background);
+    --lien:var(--thm-link, var(--header-dark));
     --rose:#f90a72;
-    --gris:var(--text-dark); --sous:var(--text-muted); --bord:var(--input-border); --fond:var(--header-light);
-    --carte:var(--row-background); --champ:var(--text-white); --champ-texte:var(--black);
+    --gris:var(--text-dark); --sous:color-mix(in srgb, var(--text-muted) 65%, var(--black)); --bord:var(--input-border); --fond:var(--header-light);
+    --carte:var(--row-background); --champ:var(--row-background); --champ-texte:var(--black);
     --vert:color-mix(in srgb, var(--text-success) 60%, var(--black)); --ok-fond:color-mix(in srgb, var(--text-success) 14%, var(--row-background)); --ok-bord:color-mix(in srgb, var(--text-success) 45%, var(--row-background)); --ok-fort:color-mix(in srgb, var(--text-success) 28%, var(--row-background));
     --rouge:color-mix(in srgb, var(--text-danger) 70%, var(--black)); --err-fond:color-mix(in srgb, var(--text-danger) 14%, var(--row-background)); --err-bord:color-mix(in srgb, var(--text-danger) 45%, var(--row-background));
     --orange:color-mix(in srgb, var(--text-warning) 50%, var(--black)); --warn-fond:color-mix(in srgb, var(--text-warning) 16%, var(--row-background)); --warn-bord:color-mix(in srgb, var(--text-warning) 55%, var(--row-background));
@@ -203,25 +204,32 @@ function tdm_styles()
 #tdm .banner ol.steps li { margin:2px 0; }
 #tdm .banner .note { margin-top:6px; font-size:12px; color:var(--sous); }
 @media print { #tdm .noprint, #tdm .tdm-head .step-tag, #tdm .tdm-head a.back { display:none; } }
+#tdm .tdm-head { padding:10px 18px; border-radius:12px; background:var(--bandeau); }
+#tdm .tdm-head h2 { color:var(--sur-bleu); font-size:20px; }
+#tdm .tdm-head a.help { margin-bottom:0; color:var(--sur-bleu); }
+#tdm .tdm-head a.back { border-color:var(--sur-bleu); color:var(--sur-bleu); }
+@media print { #tdm .tdm-head { padding:0; background:none; } #tdm .tdm-head h2 { color:var(--bleu-fonce); } }
 @media (max-width:760px) { #tdm table { display:block; overflow-x:auto; } }
-#tdm .card { border:1px solid var(--bord); border-radius:6px; background:var(--carte);
-             box-shadow:0 1px 3px rgba(0,0,0,.08); margin-bottom:16px; }
-#tdm .card > h3 { margin:0; padding:10px 14px; font-size:14px; color:var(--sur-bleu); background:var(--bleu);
-                  border-radius:5px 5px 0 0; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+#tdm .card { border:1px solid var(--bord); border-radius:12px; background:var(--carte); margin-bottom:16px; }
+#tdm .card > h3 { margin:0; padding:10px 14px; font-size:14px; color:var(--bleu-fonce); background:var(--teinte); border-bottom:1px solid var(--bord);
+                  border-radius:11px 11px 0 0; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
 #tdm .card > h3 .tag { font-size:11px; font-weight:600; padding:2px 8px; border-radius:10px; background:var(--carte); color:var(--lien); }
 #tdm .card > h3 .tag.ok { background:var(--ok-fond); color:var(--vert); }
 #tdm .card > h3 .tag.warn { background:var(--warn-fond); color:var(--orange); }
 #tdm .card > div { padding:14px; }
-#tdm .banner { background:var(--bleu-clair); border-left:4px solid var(--bleu); border-radius:0 6px 6px 0;
+#tdm .banner { background:var(--teinte); border-left:4px solid var(--lien); border-radius:8px;
                padding:10px 14px; margin-bottom:16px; }
 #tdm .banner b { color:var(--bleu-fonce); }
-#tdm .msg { border-radius:6px; padding:10px 14px; margin-bottom:12px; }
+#tdm .msg { border-radius:8px; padding:10px 14px; margin-bottom:12px; }
+#tdm .msg a:not(.btn):not(.secondary) { color:inherit; text-decoration:underline; }
 #tdm .msg ul { margin:4px 0 0 18px; padding:0; }
 #tdm .msg.ok   { background:var(--ok-fond); border:1px solid var(--ok-bord); color:var(--vert); }
 #tdm .msg.err  { background:var(--err-fond); border:1px solid var(--err-bord); color:var(--rouge); }
 #tdm .msg.warn { background:var(--warn-fond); border:1px solid var(--warn-bord); color:var(--orange); }
-#tdm table.list { border-collapse:collapse; width:100%; }
-#tdm table.list th { text-align:left; font-size:12px; color:var(--sous); font-weight:600; padding:4px 8px;
+#tdm table.list { border-collapse:separate; border-spacing:0; border:1px solid var(--bord); border-radius:10px; width:100%; }
+#tdm table.list tr:first-child > th:first-child { border-top-left-radius:9px; } #tdm table.list tr:first-child > th:last-child { border-top-right-radius:9px; }
+#tdm table.list tr:last-child > td { border-bottom:none; }
+#tdm table.list th { text-align:left; font-size:12px; color:var(--bleu-fonce); background:var(--bleu-clair); font-weight:600; padding:4px 8px;
                      border-bottom:2px solid var(--bord); white-space:nowrap; }
 #tdm table.list td { padding:4px 8px; border-bottom:1px solid var(--bleu-clair); vertical-align:middle; }
 #tdm table.list tr.issue td { background:var(--err-fond); }
@@ -230,22 +238,22 @@ function tdm_styles()
 #tdm table.list .team { font-weight:600; color:var(--bleu-fonce); }
 #tdm table.list .archers { font-size:12px; }
 #tdm table.list .note { font-size:11px; color:var(--rouge); }
-#tdm input[type=text], #tdm input[type=number] { padding:4px 6px; border:1px solid var(--bord); border-radius:4px; font-size:13px; }
+#tdm input[type=text], #tdm input[type=number] { padding:4px 6px; border:2px solid var(--bord); border-radius:8px; font-size:13px; }
 #tdm input.score { width:64px; text-align:right; }
 #tdm input.small { width:46px; text-align:right; }
 #tdm input:invalid { border-color:var(--rouge); }
-#tdm button.primary { background:var(--bleu); border:1px solid var(--bleu); color:var(--sur-bleu); font-weight:600;
-                      padding:8px 18px; font-size:13px; border-radius:6px; cursor:pointer; }
-#tdm button.primary:hover { background:var(--bleu-survol); }
+#tdm button.primary { background:var(--bandeau); border:1px solid var(--bleu); color:var(--sur-bleu); font-weight:700;
+                      padding:8px 18px; font-size:13px; border-radius:10px; cursor:pointer; }
+#tdm button.primary:hover { opacity:.85; }
 #tdm button.primary:disabled { opacity:.5; cursor:default; }
-#tdm a.secondary { display:inline-block; border:1px solid var(--bleu); color:var(--lien); font-weight:600;
-                   padding:7px 14px; border-radius:6px; text-decoration:none; }
+#tdm a.secondary { display:inline-block; border:1px solid var(--lien); color:var(--lien); font-weight:700;
+                   padding:7px 14px; border-radius:10px; text-decoration:none; }
 #tdm .savebar { display:flex; align-items:center; gap:12px; margin-top:12px; flex-wrap:wrap; }
 #tdm .help { color:var(--sous); font-size:12px; margin:0 0 10px; }
 #tdm .dirty { color:var(--orange); display:none; }
 #tdm .shortcuts { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:0 0 12px; }
-#tdm .shortcuts a { display:inline-flex; align-items:center; gap:5px; border:1px solid var(--bleu); color:var(--lien); background:var(--carte);
-                    font-weight:600; font-size:12px; padding:4px 12px; border-radius:6px; text-decoration:none; }
+#tdm .shortcuts a { display:inline-flex; align-items:center; gap:5px; border:1px solid var(--lien); color:var(--lien); background:var(--carte);
+                    font-weight:700; font-size:12px; padding:4px 12px; border-radius:10px; text-decoration:none; }
 #tdm .shortcuts a:hover { background:var(--bleu-clair); }
 #tdm .shortcuts .lbl { font-weight:600; color:var(--bleu-fonce); min-width:150px; }
 #tdm .pool h4 a { font-weight:600; font-size:11px; color:var(--lien); margin-left:6px; }

@@ -104,7 +104,7 @@ echo tdm_styles();
 #tdm .slots { display:flex; flex-direction:column; gap:6px; margin-bottom:10px; }
 #tdm .slots label { display:flex; gap:8px; align-items:center; }
 #tdm .slots .n { width:70px; color:var(--sous); font-size:12px; }
-#tdm select { padding:4px 6px; border:1px solid var(--bord); border-radius:4px; font-size:13px; min-width:240px; }
+#tdm select { padding:4px 6px; border:2px solid var(--bord); border-radius:8px; font-size:13px; min-width:240px; }
 #tdm .rounds { display:flex; gap:14px; flex-wrap:wrap; }
 #tdm .round { flex:1 1 240px; border:1px solid var(--bord); border-radius:6px; }
 #tdm .round h4 { margin:0; padding:6px 10px; background:var(--bleu-clair); color:var(--bleu-fonce); font-size:13px; }
@@ -123,10 +123,10 @@ echo tdm_styles();
 #tdm .qr .qrbox svg { display:block; }
 #tdm .qr small { color:var(--sous); word-break:break-all; }
 #tdm .qr small a { color:var(--lien); }
-#tdm button.danger { background:var(--carte); border:1px solid var(--rouge); color:var(--rouge); font-weight:600;
-                     padding:7px 14px; border-radius:6px; cursor:pointer; }
+#tdm button.danger { background:var(--carte); border:1px solid var(--rouge); color:var(--rouge); font-weight:700;
+                     padding:7px 14px; border-radius:10px; cursor:pointer; }
 #tdm form.nobso { display:flex; gap:10px; align-items:center; flex-wrap:wrap; background:var(--bleu-clair); border-radius:6px; padding:8px 12px; margin:0 0 12px; }
-#tdm form.nobso button { padding:4px 12px; font-size:12px; border-radius:6px; cursor:pointer; background:var(--carte); border:1px solid var(--bleu); color:var(--lien); font-weight:600; }
+#tdm form.nobso button { padding:4px 12px; font-size:12px; border-radius:10px; cursor:pointer; background:var(--carte); border:1px solid var(--lien); color:var(--lien); font-weight:700; }
 </style>
 <div id="tdm">
     <?= tdm_header('bso', 'Départage les 1ers de poule (poule unique : les deux premiers) par le Big Shoot Off.', [

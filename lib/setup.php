@@ -795,7 +795,8 @@ function tdm_setup_save_composition(array $changes, array $archers)
     // Équipes IANSEO des clubs touchés seulement (un recalcul complet dévaliderait
     // la qualif de toutes les catégories, voir tdm_rebuild_teams()).
     if ($n && tdm_events()) {
-        foreach ($rebuild as [$co, $div, $cls]) MakeTeamsAbs($co, $div, $cls);
+        require_once __DIR__ . '/qualif.php';
+        foreach ($rebuild as [$co, $div, $cls]) tdm_make_teams_abs($co, $div, $cls);
     }
     return $n;
 }

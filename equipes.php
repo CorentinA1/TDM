@@ -33,9 +33,9 @@ echo tdm_styles();
 #tdm .counts b { display:block; font-size:20px; color:var(--lien); }
 #tdm .counts b.bad { color:var(--orange); } #tdm .counts b.good { color:var(--vert); }
 #tdm .tools { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
-#tdm .tools input[type=search] { padding:5px 8px; border:1px solid var(--bord); border-radius:4px; min-width:220px; }
-#tdm button.ghost { background:var(--carte); border:1px solid var(--bleu); color:var(--lien); border-radius:6px; padding:4px 10px;
-                    cursor:pointer; font-weight:600; font-size:12px; }
+#tdm .tools input[type=search] { padding:5px 8px; border:2px solid var(--bord); border-radius:8px; min-width:220px; }
+#tdm button.ghost { background:var(--carte); border:1px solid var(--lien); color:var(--lien); border-radius:10px; padding:4px 10px;
+                    cursor:pointer; font-weight:700; font-size:12px; }
 #tdm button.ghost:disabled { opacity:.45; cursor:not-allowed; }
 #tdm button.ghost:hover { background:var(--bleu-clair); }
 #tdm .card > h3 button.ghost { margin-left:auto; border-color:var(--sur-bleu); }
@@ -46,12 +46,12 @@ echo tdm_styles();
 @media (max-width:800px) { #tdm .cols { grid-template-columns:1fr; } }
 #tdm .zone h4 { margin:0 0 6px; font-size:12px; color:var(--sous); text-transform:uppercase; letter-spacing:.04em; }
 #tdm .free { min-height:60px; border:2px dashed var(--bord); border-radius:6px; padding:8px; }
-#tdm .free.over { border-color:var(--bleu); background:var(--bleu-clair); }
+#tdm .free.over { border-color:var(--lien); background:var(--bleu-clair); }
 #tdm .grp { margin-bottom:6px; }
 #tdm .grp > span { display:inline-block; min-width:40px; font-size:11px; font-weight:700; color:var(--lien); }
 #tdm .a { display:inline-flex; align-items:center; gap:5px; margin:2px; padding:3px 9px; border-radius:14px;
           background:var(--carte); border:1px solid var(--bord); cursor:grab; user-select:none; font-size:12px; }
-#tdm .a.f { border-left:4px solid var(--rose); } #tdm .a.h { border-left:4px solid var(--bleu); }
+#tdm .a.f { border-left:4px solid var(--rose); } #tdm .a.h { border-left:4px solid var(--lien); }
 #tdm .a small { color:var(--sous); }
 #tdm .a.sel { outline:3px solid var(--rose); }
 #tdm .a.dragging { opacity:.4; }

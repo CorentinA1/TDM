@@ -398,7 +398,7 @@ function tdm_isk_manual_set($code, array $keys)
  * Reconstruit les équipes modifiées et le classement de qualif (cœur IANSEO).
  *
  * Comme la saisie native d'un score (Qualification/UpdateQuals.php) : un appel
- * par club, division et classe touchés. Un recalcul complet, MakeTeamsAbs sans
+ * par club, division et classe touchés (tdm_make_teams_abs()). Un recalcul complet, MakeTeamsAbs sans
  * filtre, remettrait à « non validée » la qualif de TOUTES les catégories, alors
  * que refaire la validation efface les matchs de poule déjà saisis.
  *
@@ -414,8 +414,32 @@ function tdm_rebuild_teams(array $teams)
             $k = $t->CoId . '|' . $m->EnDivision . '|' . $m->EnClass;
             if (isset($done[$k])) continue;
             $done[$k] = true;
-            if (MakeTeamsAbs($t->CoId, $m->EnDivision, $m->EnClass) != 0) $ok = false;
+            if (tdm_make_teams_abs($t->CoId, $m->EnDivision, $m->EnClass) != 0) $ok = false;
         }
     }
     return $ok;
+}
+
+/**
+ * Paramètres de MakeTeamsAbs (cœur) selon la version d'IANSEO : le club était le premier paramètre
+ * (« Societa ») ; les versions récentes (constaté sur 2026-10-26) l'ont retiré, la division est la première.
+ * Avec l'ancien ordre sur une version récente, IANSEO ne recalcule rien et ne signale rien.
+ *
+ * @param string $first Nom du premier paramètre de MakeTeamsAbs.
+ */
+function tdm_teams_abs_args($first, $coId, $div, $cls)
+{
+    return strcasecmp($first, 'Societa') === 0 ? [$coId, $div, $cls] : [$div, $cls];
+}
+
+/** MakeTeamsAbs pour un club, une division et une classe. Sans club dans la version d'IANSEO : une fois par catégorie. */
+function tdm_make_teams_abs($coId, $div, $cls)
+{
+    static $first = null;
+    require_once HTDOCS . '/Qualification/Fun_Qualification.local.inc.php';
+    if ($first === null) {
+        $params = (new ReflectionFunction('MakeTeamsAbs'))->getParameters();
+        $first = $params ? $params[0]->getName() : '';
+    }
+    return MakeTeamsAbs(...tdm_teams_abs_args($first, $coId, $div, $cls));
 }

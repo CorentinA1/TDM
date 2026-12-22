@@ -79,27 +79,28 @@ include $CFG->DOCUMENT_PATH . 'Common/Templates/head.php';
     /* Couleurs : variables IANSEO (Common/Styles/colors.css), redéfinies par le module THEME pour chaque palette
        et pour le mode sombre. États : --text-success / --text-danger / --text-warning mêlées à --black (texte) ou à
        --row-background (fonds), lisibles dans les deux modes. Seul le rose TDM (identité du trophée) reste fixe. */
-    --bleu:var(--header-dark); --sur-bleu:var(--row-main-text); --bleu-fonce:var(--main-text); --bleu-clair:var(--table-background);
-    --bleu-survol:color-mix(in srgb, var(--header-dark) 82%, var(--black)); --lien:var(--thm-link, var(--header-dark));
+    --bleu:var(--header-td, var(--header-dark)); --bandeau:var(--header-background, var(--header-dark));
+    --teinte:color-mix(in srgb, var(--thm-link, var(--header-dark)) 9%, var(--row-background)); --sur-bleu:var(--row-main-text); --bleu-fonce:var(--main-text); --bleu-clair:var(--table-background);
+    --lien:var(--thm-link, var(--header-dark));
     --rose:#f90a72;
-    --gris:var(--text-dark); --sous:var(--text-muted); --bord:var(--input-border); --fond:var(--header-light);
-    --carte:var(--row-background); --champ:var(--text-white); --champ-texte:var(--black);
+    --gris:var(--text-dark); --sous:color-mix(in srgb, var(--text-muted) 65%, var(--black)); --bord:var(--input-border); --fond:var(--header-light);
+    --carte:var(--row-background); --champ:var(--row-background); --champ-texte:var(--black);
     --vert:color-mix(in srgb, var(--text-success) 60%, var(--black)); --ok-fond:color-mix(in srgb, var(--text-success) 14%, var(--row-background)); --ok-bord:color-mix(in srgb, var(--text-success) 45%, var(--row-background)); --ok-fort:color-mix(in srgb, var(--text-success) 28%, var(--row-background));
     --rouge:color-mix(in srgb, var(--text-danger) 70%, var(--black)); --err-fond:color-mix(in srgb, var(--text-danger) 14%, var(--row-background)); --err-bord:color-mix(in srgb, var(--text-danger) 45%, var(--row-background));
     --orange:color-mix(in srgb, var(--text-warning) 50%, var(--black)); --warn-fond:color-mix(in srgb, var(--text-warning) 16%, var(--row-background)); --warn-bord:color-mix(in srgb, var(--text-warning) 55%, var(--row-background));
 }
 #tdm-uns { max-width:760px; margin:0 auto; color:var(--gris); font-size:13px; }
-#tdm-uns h2 { color:var(--rouge); font-size:18px; margin:6px 0 14px; }
+#tdm-uns h2 { color:var(--sur-bleu); font-size:18px;   margin:6px 0 14px; padding:12px 18px; border-radius:12px; background:var(--bandeau); }
 #tdm-uns .box { border:1px solid var(--err-bord); background:var(--err-fond); border-radius:8px; padding:16px 20px; margin-bottom:14px; }
 #tdm-uns ul { margin:6px 0 12px; padding-left:20px; line-height:1.8; }
 #tdm-uns code { background:var(--carte); border:1px solid var(--err-bord); border-radius:3px; padding:1px 5px; }
-#tdm-uns .msg { border-radius:6px; padding:10px 14px; margin-bottom:12px; background:var(--err-fond); border:1px solid var(--err-bord); color:var(--rouge); }
+#tdm-uns .msg { border-radius:8px; padding:10px 14px; margin-bottom:12px; background:var(--err-fond); border:1px solid var(--err-bord); color:var(--rouge); }
 #tdm-uns .warn { background:var(--warn-fond); border-left:3px solid var(--orange); padding:10px 14px; border-radius:0 6px 6px 0; margin:12px 0; }
 #tdm-uns label.drop { display:flex; gap:8px; align-items:flex-start; margin:12px 0; }
-#tdm-uns input[type=text] { padding:7px 10px; border:1px solid var(--bord); border-radius:5px; font-size:13px; width:220px; }
-#tdm-uns button, #tdm-uns a.btn { border-radius:6px; cursor:pointer; padding:8px 18px; font-size:13px; font-weight:600; text-decoration:none; display:inline-block; }
+#tdm-uns input[type=text] { padding:7px 10px; border:2px solid var(--bord); border-radius:8px; font-size:13px; width:220px; }
+#tdm-uns button, #tdm-uns a.btn { border-radius:10px; cursor:pointer; padding:8px 18px; font-size:13px; font-weight:700; text-decoration:none; display:inline-block; }
 #tdm-uns button.danger { background:var(--rouge); border:1px solid var(--rouge); color:var(--champ); }
-#tdm-uns a.btn { background:var(--carte); border:1px solid var(--bleu); color:var(--lien); }
+#tdm-uns a.btn { background:var(--carte); border:1px solid var(--lien); color:var(--lien); }
 #tdm-uns a.cancel { margin-left:10px; }
 </style>
 

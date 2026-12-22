@@ -186,7 +186,7 @@ function tdm_check_line($ok, $text)
 #tdm .links { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
 #tdm .counts { display:flex; gap:10px; flex-wrap:wrap; margin:6px 0 12px; }
 #tdm .counts div { border:1px solid var(--bord); border-radius:6px; padding:6px 12px; text-align:center; min-width:90px; }
-#tdm .counts b { display:block; font-size:20px; color:var(--bleu); }
+#tdm .counts b { display:block; font-size:20px; color:var(--lien); }
 #tdm .preview { font-size:12px; }
 #tdm .preview .w { color:var(--orange); display:block; }
 #tdm .preview .e { color:var(--rouge); display:block; }

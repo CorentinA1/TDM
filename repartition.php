@@ -27,7 +27,7 @@ echo tdm_styles();
 <style>
 #tdm .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
 #tdm .tabs a { padding:4px 12px; border-radius:14px; border:1px solid var(--bord); text-decoration:none; color:var(--gris); }
-#tdm .tabs a.on { background:var(--bleu); color:var(--sur-bleu); border-color:var(--bleu); }
+#tdm .tabs a.on { background:var(--bandeau); color:var(--sur-bleu); border-color:var(--bleu); }
 #tdm .rank { columns:2 260px; font-size:12px; margin:0 0 12px; padding:0; list-style:none; }
 #tdm .rank li { padding:1px 0; break-inside:avoid; }
 #tdm .rank b { display:inline-block; min-width:26px; color:var(--lien); }
@@ -38,7 +38,7 @@ echo tdm_styles();
 #tdm .cfg h4 small { font-weight:normal; color:var(--sous); }
 #tdm .cfg h4 .cur { color:var(--rose); }
 #tdm .cfg table { border-collapse:collapse; font-size:12px; }
-#tdm .cfg th { background:var(--bleu); color:var(--sur-bleu); padding:3px 8px; font-weight:600; }
+#tdm .cfg th { background:var(--bleu-clair); color:var(--bleu-fonce); padding:3px 8px; font-weight:600; }
 #tdm .cfg td { border:1px solid var(--bord); padding:2px 6px; white-space:nowrap; }
 #tdm .cfg td b { color:var(--lien); margin-right:4px; }
 #tdm .cfg td.bye { color:var(--sous); font-style:italic; }

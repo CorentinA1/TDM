@@ -178,13 +178,13 @@ echo tdm_styles();
 <style>
 #tdm .auto { display:flex; gap:14px; align-items:flex-end; flex-wrap:wrap; }
 #tdm .auto label { display:flex; flex-direction:column; gap:3px; font-size:12px; color:var(--sous); }
-#tdm .auto select { padding:4px; border:1px solid var(--bord); border-radius:4px; }
+#tdm .auto select { padding:4px; border:2px solid var(--bord); border-radius:8px; }
 #tdm .catauto { background:var(--bleu-clair); border-radius:6px; padding:8px 12px; margin-bottom:12px; }
 #tdm .catauto b { align-self:center; color:var(--bleu-fonce); }
 #tdm input.tgt { width:58px; text-align:center; text-transform:uppercase; font-weight:600; }
 #tdm .plan { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:8px; }
 #tdm .plan .t { border:1px solid var(--bord); border-radius:6px; overflow:hidden; font-size:12px; }
-#tdm .plan .t b { display:block; background:var(--bleu); color:var(--sur-bleu); padding:2px 8px; }
+#tdm .plan .t b { display:block; background:var(--bandeau); color:var(--sur-bleu); padding:2px 8px; }
 #tdm .plan .t div { padding:2px 8px; border-top:1px solid var(--bleu-clair); }
 #tdm .plan .t div i { color:var(--sous); font-style:normal; margin-right:4px; }
 #tdm .plan .t.bad { border-color:var(--rouge); }
@@ -342,7 +342,7 @@ echo tdm_styles();
     <form method="post" action="<?= tdm_h($TDM_ROOT . 'cibles.php') ?>" style="margin-top:20px"
           onsubmit="return confirm('Retirer les cibles de qualification de toutes les équipes TDM ?');">
         <?= tdm_token_field() ?><input type="hidden" name="action" value="clear">
-        <button type="submit" class="primary" style="background:var(--rouge);border-color:var(--rouge)">Retirer toutes les cibles</button>
+        <button type="submit" class="primary" style="background:var(--rouge);border-color:var(--rouge);color:var(--champ)">Retirer toutes les cibles</button>
     </form>
     <?php endif; ?>
     <?php elseif ($session): ?>

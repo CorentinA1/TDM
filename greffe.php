@@ -50,10 +50,10 @@ $depSelect = function ($each) use ($data) {
 #tdm .edition-row .what .help { margin:2px 0 0; }
 #tdm form.edition { display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:flex-end; margin:0; }
 #tdm form.edition label { font-size:12px; color:var(--gris); display:inline-flex; align-items:center; gap:4px; }
-#tdm form.edition select { padding:4px 6px; border:1px solid var(--bord); border-radius:4px; font-size:12px;
+#tdm form.edition select { padding:4px 6px; border:2px solid var(--bord); border-radius:8px; font-size:12px;
                            background:var(--champ); color:var(--champ-texte); }
-#tdm form.edition button { display:inline-flex; align-items:center; gap:5px; border:1px solid var(--bleu); color:var(--lien);
-                           background:var(--carte); font-family:inherit; font-weight:600; font-size:12px; padding:4px 12px; border-radius:6px; cursor:pointer; }
+#tdm form.edition button { display:inline-flex; align-items:center; gap:5px; border:1px solid var(--lien); color:var(--lien);
+                           background:var(--carte); font-family:inherit; font-weight:700; font-size:12px; padding:4px 12px; border-radius:10px; cursor:pointer; }
 #tdm form.edition button:hover { background:var(--bleu-clair); }
 #tdm .counts { display:flex; gap:10px; flex-wrap:wrap; margin:0 0 6px; }
 #tdm .counts span { background:var(--bleu-clair); border-radius:6px; padding:4px 10px; font-size:12px; }
