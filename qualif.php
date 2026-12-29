@@ -199,7 +199,7 @@ echo tdm_styles();
 </style>
 <div id="tdm">
     <?= tdm_header('qualif', 'Saisit la qualification par équipe, départ par départ.', [
-        '<b>Attribution des cibles</b>, puis impression du plan du pas de tir et des feuilles de marque.',
+        'Imprimez le <b>plan du pas de tir</b> et les <b>feuilles de marque</b> (cibles à attribuer avant, page <a href="' . tdm_h($TDM_ROOT . 'cibles.php') . '">Cibles</a>).',
         '<b>Ouvrez la saisie</b> du départ, puis saisissez le score de chaque équipe (5 volées de 4 flèches) et ses 10 et 9 pour le départage. '
             . 'Départ en <b>Scorekeeper</b> : les téléphones envoient les flèches de chaque archer, les totaux d\'équipe se mettent à jour ici.',
         'Égalité parfaite (même score, mêmes 10 et 9) : <b>pile ou face</b>, cochez le vainqueur.',
@@ -209,7 +209,6 @@ echo tdm_styles();
         <a href="<?= tdm_h($TDM_ROOT . 'preconfig.php#step4') ?>">Configuration, étape 4</a></div><?php endif; ?>
     <?php if ($events): ?>
     <div class="shortcuts">
-        <a href="<?= tdm_h($TDM_ROOT . 'cibles.php') ?>">🎯 Attribution des cibles</a>
         <a href="<?= tdm_h($TDM_ROOT . 'pdf-pasdetir.php') ?>" target="_blank">🖨 Plan du pas de tir</a>
         <a href="<?= tdm_h($TDM_ROOT . 'pdf-qualif.php') ?>" target="_blank">🖨 Feuilles de marque de qualification — toutes les catégories</a>
         <?php // Classement natif (Qualification/PrnTeamAbs.php), limité aux épreuves TDM. ?>

@@ -79,7 +79,7 @@ echo tdm_styles();
     <?= tdm_header('equipes', 'Forme les équipes : une femme et un homme du même club. Tout est enregistré automatiquement.', [
         'Glissez chaque archer dans une équipe (au doigt : touchez l\'archer, puis la case). Les cases possibles s\'éclairent en vert.',
         'Ou <b>Composer automatiquement</b> : associe les femmes et les hommes non placés de chaque catégorie, dans l\'ordre de la liste.',
-        'Vérifiez les clubs à compléter, puis revenez à la Configuration (étape 4).',
+        'Vérifiez les clubs à compléter, puis revenez à la Configuration (étape 4) avant d\'attribuer les cibles.',
     ], 'Un archer ne va que dans une équipe de sa division d\'inscription. Seule exception : arc classique ↔ NEO, après confirmation. '
         . 'Le remettre dans « Non placés » le retire de l\'équipe. <b>Équipes bloquées dès que la compétition a commencé</b> (scores saisis).', [$TDM_ROOT . 'preconfig.php#step4', 'Configuration']) ?>
 

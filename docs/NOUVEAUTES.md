@@ -1,5 +1,18 @@
 # Nouveautés de chaque version
 
+## 1.6.0
+
+- **Poules, nouvelle feuille de marque d'équipe** : une page par équipe avec tous ses matchs de poule (adversaire, cible, heure),
+  le Big Shoot Off et un bilan signé par l'adversaire à chaque match. Vierge, ou **complétée** avec les scores enregistrés, à
+  remettre aux équipes après les matchs. Elle accompagne la feuille de match, qui garde le QR code et fait foi.
+- **Poules, impressions mieux rangées** : une carte pour chaque feuille (match, équipe, tableau de poule), avec son usage.
+- **Big Shoot Off, saisie sur la page même** : les scores se tapent dans la carte de chaque catégorie, s'enregistrent en
+  quittant la case, et la volée suivante apparaît toute seule. La page « Saisie BSO » disparaît du menu ; les anciens QR codes
+  ouvrent la nouvelle page, utilisable aussi au téléphone.
+- **Attribution des cibles** : devient une étape à part, juste après la composition des équipes.
+- **Barre TDM** : des flèches entre les étapes, pour lire le déroulé de la manche.
+- Guide utilisateur mis à jour.
+
 ## 1.5.2
 
 - **Correction importante avec les versions récentes d'IANSEO** : après une saisie des scores dans la page Qualifications, ou un

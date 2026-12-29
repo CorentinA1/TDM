@@ -3,6 +3,7 @@
  * bso-action.php — TDM : point d'accès JSON du Big Shoot Off.
  *
  *   GET  act=events                         épreuves et état de leur BSO
+ *   GET  act=states                         état complet de toutes les épreuves
  *   GET  act=state&ev=CL                    état complet (lib/bsodb.php, tdm_bso_state)
  *   POST act=score&ev&round&key&score       score d'une équipe (vide = effacer)
  *   POST act=order&ev&round&order[key]=n    ordre d'un groupe à égalité
@@ -37,6 +38,10 @@ if ($act === 'events') {
         ];
     }
     tdm_json(['error' => 0, 'events' => $out]);
+}
+
+if ($act === 'states') {
+    tdm_json(['error' => 0, 'states' => array_map('tdm_bso_state', $events)]);
 }
 
 $code = (string) ($_REQUEST['ev'] ?? '');

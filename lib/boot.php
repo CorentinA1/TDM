@@ -113,19 +113,19 @@ function tdm_flash($set = null)
 
 /**
  * Déroulé d'une manche : clé de page => [numéro d'étape, titre]. Sert à l'en-tête
- * commun (« Étape 4 sur 9 ») ; même ordre que la barre TDM (menu.php).
+ * commun (« Étape 4 sur 10 ») ; même ordre que la barre TDM (menu.php).
  */
 const TDM_WORKFLOW = [
     'preconfig'   => [1, 'Configuration'],
     'equipes'     => [2, 'Composition des équipes'],
-    'greffe'      => [3, 'Greffe'],
-    'qualif'      => [4, 'Qualifications'],
-    'cibles'      => [4, 'Cibles de qualification'],
-    'repartition' => [5, 'Répartition des poules'],
-    'validation'  => [6, 'Validation qualif → poules'],
-    'poules'      => [7, 'Poules'],
-    'bso'         => [8, 'Big Shoot Off'],
-    'resultats'   => [9, 'Résultats'],
+    'cibles'      => [3, 'Attribution des cibles'],
+    'greffe'      => [4, 'Greffe'],
+    'qualif'      => [5, 'Qualifications'],
+    'repartition' => [6, 'Répartition des poules'],
+    'validation'  => [7, 'Validation qualif → poules'],
+    'poules'      => [8, 'Poules'],
+    'bso'         => [9, 'Big Shoot Off'],
+    'resultats'   => [10, 'Résultats'],
 ];
 
 /**

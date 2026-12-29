@@ -11,6 +11,7 @@
 require_once __DIR__ . '/lib/boot.php';
 require_once __DIR__ . '/lib/qualif.php';
 require_once __DIR__ . '/lib/pools.php';
+require_once __DIR__ . '/lib/departs.php';
 tdm_require(AclRobin, AclReadOnly);
 
 $canWrite = hasFullACL(AclRobin, '', AclReadWrite) && !IsBlocked(BIT_BLOCK_ROBIN);
@@ -86,10 +87,19 @@ echo tdm_styles();
 #tdm .pool form.manual input { width:40px; text-align:center; }
 #tdm .actions { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; align-items:center; }
 #tdm .actions form { margin:0; }
+#tdm .prints { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; margin:4px 0 12px; }
+#tdm .print { border:1px solid var(--bord); border-radius:8px; padding:10px 12px; display:flex; flex-direction:column; }
+#tdm .print h4 { margin:0 0 3px; font-size:14px; color:var(--bleu-fonce); }
+#tdm .print h4 small { font-weight:normal; font-size:12px; color:var(--sous); }
+#tdm .print p { margin:0 0 9px; font-size:12px; color:var(--sous); flex:1; }
+#tdm .print .row { display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin-top:5px; }
+#tdm .print .row span { min-width:68px; font-size:12px; font-weight:600; }
+#tdm .print .row a { border:1px solid var(--lien); border-radius:8px; padding:4px 10px; font-size:12px; font-weight:600; color:var(--lien); text-decoration:none; }
+#tdm .print .row a:hover, #tdm .print .row a:focus-visible { background:var(--teinte); }
 </style>
 <div id="tdm">
     <?= tdm_header('poules', 'Suit les matchs de poule et leur classement (points de match, puis points de set).', [
-        'Imprimez les <b>feuilles de marque</b> et le <b>tableau</b> de chaque poule (pas de feuille pour les byes). Avec Scorekeeper réglé, chaque feuille porte le <b>QR code du match</b>.',
+        'Imprimez la <b>feuille de match</b> (une par rencontre, elle fait foi), la <b>feuille d\'équipe</b> (une par équipe, tous ses matchs) et le <b>tableau de poule</b>.',
         '<b>Appliquer les byes 5-0</b> : un match contre une place vide compte comme une victoire 5-0. À refaire si la validation est refaite.',
         '<b>Saisir</b> les matchs (saisie IANSEO).',
         'Poule terminée : <b>Départager par la qualif</b> (à égalité, la meilleure qualif passe devant). Une nouvelle saisie efface ce départage.',
@@ -153,24 +163,34 @@ echo tdm_styles();
                 <a href="<?= tdm_h($TDM_ROOT . 'pdf-pasdetir.php') ?>" target="_blank">🖨 Plan du pas de tir</a>
             </div>
             <?php if ($filled):
+                // Chaque impression : adresse, titre, rôle, puis une ligne de boutons par variante.
+                $link = fn($file, $g, $x) => $TDM_ROOT . $file . '?ev=' . rawurlencode($code) . ($g ? '&group=' . $g : '') . $x;
                 $printouts = [
-                    'feuilles.php' => ['🖨 Feuilles de marque', "Dans l'ordre des rencontres (tour, puis cible)"],
-                    'pdf-poules.php' => ['🖨 Tableaux de poules', 'Duels rencontre par rencontre et classement de la poule'],
-                ];
-                foreach ($printouts as $file => [$label, $title]): ?>
-            <div class="shortcuts">
-                <span class="lbl" title="<?= tdm_h($title) ?>"><?= $label ?> :</span>
-                <?php for ($g = 1; $g <= $ev->Pools; $g++): ?>
-                    <a href="<?= tdm_h($TDM_ROOT . $file . '?ev=' . rawurlencode($code) . '&group=' . $g) ?>" target="_blank" title="<?= tdm_h($title) ?>">Poule <?= $g ?></a>
-                <?php endfor; ?>
-                <?php if ($ev->Pools > 1): ?>
-                    <a href="<?= tdm_h($TDM_ROOT . $file . '?ev=' . rawurlencode($code)) ?>" target="_blank">Toutes</a>
-                <?php endif; ?>
-                <?php if ($file === 'feuilles.php' && $byes): ?>
-                    <span class="help" style="margin:0">Pas de feuille pour les <?= $byes ?> bye(s) : match gagné 5-0 sans tirer.</span>
-                <?php endif; ?>
+                    ['feuilles.php', 'Feuille de match', 'Une page par rencontre, les deux équipes côte à côte. Reste sur la cible et fait foi'
+                        . (tdm_isk_ready() ? ', avec le QR code Scorekeeper.' : '.'), ['Vierge' => '']],
+                    ['feuilles-equipe.php', 'Feuille d\'équipe', 'Une page par équipe, avec tous ses matchs. La suit de cible en cible, signée par chaque adversaire.',
+                        ['Vierge' => ''] + ($played > $byesOk ? ['Complétée' => '&filled=1'] : [])],
+                    ['pdf-poules.php', 'Tableau de poule', 'Une page par poule : toutes les rencontres et le classement. Pour l\'affichage et la table de marque.', ['' => '']],
+                ]; ?>
+            <div class="prints">
+                <?php foreach ($printouts as [$file, $label, $role, $variants]): ?>
+                <div class="print">
+                    <h4>🖨 <?= tdm_h($label) ?><?php if ($file === 'feuilles.php'): ?> <small>(à utiliser avec Scorekeeper)</small><?php endif; ?></h4>
+                    <p><?= tdm_h($role) ?></p>
+                    <?php foreach ($variants as $variant => $x): ?>
+                    <div class="row">
+                        <?php if ($variant !== ''): ?><span><?= tdm_h($variant) ?></span><?php endif; ?>
+                        <?php for ($g = 1; $g <= $ev->Pools; $g++): ?>
+                            <a href="<?= tdm_h($link($file, $g, $x)) ?>" target="_blank">Poule <?= $g ?></a>
+                        <?php endfor; ?>
+                        <?php if ($ev->Pools > 1): ?><a href="<?= tdm_h($link($file, 0, $x)) ?>" target="_blank">Toutes</a><?php endif; ?>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+                <?php endforeach; ?>
             </div>
-            <?php endforeach; endif; ?>
+            <?php if ($byes): ?><p class="help">Pas de feuille de match pour les <?= $byes ?> bye(s) : match gagné 5-0 sans tirer.</p><?php endif; ?>
+            <?php endif; ?>
             <?php endif; ?>
             <?php if (!$ev->Pools): ?>
                 <p class="help">Réglez les poules dans la <a href="<?= tdm_h($TDM_ROOT . 'preconfig.php#step4') ?>">configuration</a>

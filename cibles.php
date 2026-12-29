@@ -171,7 +171,7 @@ $catFirst = function ($code) use ($all) {
 /** Libellé du départ d'une session (vide sans départs). */
 $depLabel = fn($ses) => $depMap ? tdm_depart_label($ses, $sessions[$ses] ?? []) : '';
 
-$PAGE_TITLE = 'TDM - Cibles de qualification';
+$PAGE_TITLE = 'TDM - Attribution des cibles';
 include($CFG->DOCUMENT_PATH . 'Common/Templates/head.php');
 echo tdm_styles();
 ?>
@@ -196,7 +196,7 @@ echo tdm_styles();
         'Ajustez à la main si besoin, puis enregistrez.',
         'Imprimez le plan du pas de tir et les feuilles de marque (dans l\'ordre des cibles).',
     ], 'Dans IANSEO, les archers de l\'équipe A occupent les places A et B de la cible, ceux de l\'équipe B les places C et D. '
-        . 'Deux équipes du même club sur une cible : simple avertissement.', [$TDM_ROOT . 'qualif.php', 'Qualifications']) ?>
+        . 'Deux équipes du même club sur une cible : simple avertissement.') ?>
     <div class="shortcuts">
         <a href="<?= tdm_h($TDM_ROOT . 'pdf-pasdetir.php') ?>" target="_blank">🖨 Plan du pas de tir</a>
         <a href="<?= tdm_h($TDM_ROOT . 'pdf-qualif.php') ?>" target="_blank">🖨 Feuilles de marque de qualification</a>
@@ -345,8 +345,10 @@ echo tdm_styles();
         <button type="submit" class="primary" style="background:var(--rouge);border-color:var(--rouge);color:var(--champ)">Retirer toutes les cibles</button>
     </form>
     <?php endif; ?>
+    <?php elseif ($session && !$events): ?>
+        <div class="msg warn">Aucune épreuve TDM : faites d'abord la configuration à l'<a href="<?= tdm_h($TDM_ROOT . 'preconfig.php#step4') ?>">étape 4</a>.</div>
     <?php elseif ($session): ?>
-        <div class="msg warn">Aucune équipe : composez d'abord les équipes (Configuration › Composition des équipes).</div>
+        <div class="msg warn">Aucune équipe : <a href="<?= tdm_h($TDM_ROOT . 'equipes.php') ?>">composez d'abord les équipes</a>.</div>
     <?php endif; ?>
     <?= tdm_footer() ?>
 </div>

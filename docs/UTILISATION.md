@@ -11,13 +11,14 @@ Chaque page du module rappelle en tête son rôle et ses étapes.
 |---|---|---|
 | 1 | Configuration | Préparer la compétition pour le TDM. |
 | 2 | Composition des équipes | Former les équipes femme + homme du même club. |
-| 3 | Greffe | Imprimer la feuille de greffe, les participants par club, la liste des archers et des équipes inscrites, le plan du pas de tir. |
-| 4 | Qualifications | Attribuer les cibles, imprimer, saisir les scores par équipe (feuille papier ou Scorekeeper). |
-| 5 | Répartition des poules | Voir comment la qualification remplit les poules. |
-| 6 | Validation qualif → poules | Page IANSEO : départager les égalités et remplir les poules. |
-| 7 | Poules | Imprimer, saisir les matchs, byes 5-0, départage. |
-| 8 | Big Shoot Off | Départager les 1ers de poule, saisie au téléphone, écran public. |
-| 9 | Résultats | Classement final à points, PDF et extraction Excel. |
+| 3 | Attribution des cibles | Placer deux équipes par cible pour la qualification. |
+| 4 | Greffe | Imprimer la feuille de greffe, les participants par club, la liste des archers et des équipes inscrites, le plan du pas de tir. |
+| 5 | Qualifications | Imprimer, saisir les scores par équipe (feuille papier ou Scorekeeper). |
+| 6 | Répartition des poules | Voir comment la qualification remplit les poules. |
+| 7 | Validation qualif → poules | Page IANSEO : départager les égalités et remplir les poules. |
+| 8 | Poules | Imprimer, saisir les matchs, byes 5-0, départage. |
+| 9 | Big Shoot Off | Départager les 1ers de poule, saisie des volées, écran public. |
+| 10 | Résultats | Classement final à points, PDF et extraction Excel. |
 
 ## Avant de commencer
 
@@ -90,7 +91,15 @@ Une équipe = **une femme et un homme du même club**, dans la même catégorie.
   match de poule saisi, dans n'importe quelle catégorie. Plus aucun changement n'est possible (glisser-déposer,
   composer automatiquement, retirer toutes les équipes). En cas de vraie erreur, effacez d'abord les scores dans IANSEO.
 
-## 3. Greffe
+## 3. Attribution des cibles
+
+Deux équipes par cible pour la qualification (positions A et B, par exemple « 3A », « 3B »). À faire une fois les
+équipes composées et les épreuves créées (Configuration, étape 4) : les listes de la greffe portent alors les cibles.
+
+- **Tirage automatique** pour toutes les catégories ou une seule, puis ajustements à la main.
+- Deux équipes du même club et de la même catégorie sur une cible : simple avertissement.
+
+## 4. Greffe
 
 Les impressions utiles à l'accueil des archers et pendant le concours. S'il y a plusieurs départs, chaque édition se
 fait pour tous les départs ensemble, pour un seul départ, ou départ par départ (chacun sur sa page, avec sa propre
@@ -122,21 +131,18 @@ ajoute une colonne **Reste** (montant encore dû, « Réglé » ou « Exonéré 
 colonne de son moyen. Option « Seulement celles qui doivent encore » pour la table de greffe. Les deux modules
 restent indépendants : sans ENGAGEMENT, la feuille se coche à la main comme avant.
 
-## 4. Qualifications
+## 5. Qualifications
 
 Mini-qualification par équipe : 5 volées de 4 flèches (2 par archer).
 
-1. **🎯 Attribution des cibles** : deux équipes par cible (positions A et B, par exemple « 3A », « 3B »).
-   Tirage automatique pour toutes les catégories ou une seule, puis ajustements à la main. Deux équipes
-   du même club et de la même catégorie sur une cible : simple avertissement.
-2. **Impressions** : plan du pas de tir (un par départ, avec les blasons), feuilles de marque de qualification
+1. **Impressions** : plan du pas de tir (un par départ, avec les blasons), feuilles de marque de qualification
    (une par équipe, dans l'ordre des cibles) et classement.
-3. **Saisie** : **Ouvrir la saisie** du départ, puis entrer le score de chaque équipe et ses nombres de 10 et de 9
+2. **Saisie** : **Ouvrir la saisie** du départ, puis entrer le score de chaque équipe et ses nombres de 10 et de 9
    (départage). Un seul départ est ouvert à la fois. Une case vide retire l'équipe du classement.
-4. **Pile ou face** : à égalité parfaite (même score, mêmes 10, mêmes 9), une colonne « 🪙 Pile ou face »
+3. **Pile ou face** : à égalité parfaite (même score, mêmes 10, mêmes 9), une colonne « 🪙 Pile ou face »
    apparaît pour les équipes concernées : cochez le vainqueur (à trois équipes ou plus, choisissez l'ordre),
    puis enregistrez. Sans égalité, la colonne n'est pas affichée. Le pile ou face est à refaire si un score change.
-5. **✅ Valider vers les poules** : remplit les poules avec ce classement (score, 10, 9, pile ou face). Le bouton
+4. **✅ Valider vers les poules** : remplit les poules avec ce classement (score, 10, 9, pile ou face). Le bouton
    reste grisé tant qu'un pile ou face n'est pas fait. « Refaire la validation » efface les matchs de poule déjà saisis.
 
 ### Départ saisi avec Scorekeeper
@@ -166,33 +172,36 @@ Le score d'une équipe est toujours la **somme de ses deux archers** : seule la 
   poules. Un départ en feuille papier est toujours verrouillé pour Scorekeeper.
 - Blason de 60 cm partagé (NEO, arc nu) : chaque flèche est à attribuer à son archer (flèches marquées).
 
-## 5. Répartition des poules
+## 6. Répartition des poules
 
 Montre, pour chaque configuration possible, comment le classement de qualification remplit les poules en
 serpentin (1, 2, 3 puis 6, 5, 4…), comme la feuille « Poules (aide) » du classeur Excel. La configuration
 retenue est encadrée en rose ; elle se change à l'étape 4 de la Configuration, **avant** la validation.
 Impression en PDF.
 
-## 6. Validation qualif → poules
+## 7. Validation qualif → poules
 
 Le bouton **✅ Valider vers les poules** de la page Qualifications fait la validation IANSEO avec le classement du
 règlement. La page native (barre TDM, « Validation ») reste utilisable : il faut alors y reporter le pile ou face.
 
-## 7. Poules
+## 8. Poules
 
-1. **Imprimer** les feuilles de marque (dans l'ordre des rencontres) et les tableaux de poules, par poule
-   ou toutes poules. Les matchs contre un bye n'ont pas de feuille.
+1. **Imprimer**, par poule ou toutes poules : la **feuille de match** (une page par rencontre, dans l'ordre des
+   rencontres), la **feuille d'équipe** et le **tableau de poule**. Les matchs contre un bye n'ont pas de feuille.
    **Scorekeeper** réglé (Compétition › Informations principales, adresse du serveur) : chaque feuille porte en
    bas au milieu le **QR code du match**, le même que la feuille native d'IANSEO. Le téléphone affiche les deux
    équipes du match ; il faut l'horaire des poules (Configuration, étape 4) et les cibles. La feuille reste devant
    les archers et fait foi ; les scores arrivent dans la saisie des matchs d'IANSEO.
+   **Feuille d'équipe** : une page par équipe, qui la suit de cible en cible, avec tous ses matchs (adversaire, cible,
+   heure), le Big Shoot Off et son bilan, signé par l'adversaire à chaque match. Sans QR code : la feuille de match
+   reste celle qui fait foi. **Complétée** : la même avec les scores enregistrés, à remettre aux équipes après les matchs.
 2. **Appliquer les byes 5-0** : un match contre une place vide compte comme une victoire 5-0
    (2 points + 5 points de set). À refaire si la validation est refaite.
 3. **✎ Saisir les matchs** (par poule ou toutes) : saisie IANSEO, ouverte seulement une fois la catégorie validée vers les poules.
 4. Poule terminée : **Départager par la qualif**. À égalité de points et de points de set, la meilleure
    qualification passe devant. Une nouvelle saisie de match efface ce départage.
 
-## 8. Big Shoot Off
+## 9. Big Shoot Off
 
 Le BSO réunit les **1ers de poule** (poule unique : les **deux premiers**).
 Avec une **poule unique**, le BSO est au choix de l'organisateur : bouton « Ne pas faire de BSO » sur la carte de la
@@ -200,11 +209,12 @@ catégorie. Sans BSO, le classement de la poule fait le classement final (1er 10
 (une par archer) en 40 s : toutes les équipes → 4 → 2 → finale.
 
 1. Poules terminées : **Confirmer les équipes du BSO** (le module propose les équipes et leurs cibles).
-2. **Saisie BSO** : au téléphone (scanner le QR code de la page) ou à l'ordinateur. Une égalité se tranche
-   en indiquant l'ordre des équipes.
+2. **Saisir les scores** dans la carte de chaque catégorie : une case par équipe, de 0 à 20, enregistrée en quittant la
+   case ou avec Entrée. La volée suivante apparaît toute seule. Une égalité se tranche en indiquant l'ordre des équipes.
+   Au téléphone : « Saisir depuis un téléphone (QR code) » ouvre la même page.
 3. **Écran public** : à afficher sur un autre écran, il suit le BSO en direct.
 
-## 9. Résultats
+## 10. Résultats
 
 Classement final de chaque catégorie, avec son état : **définitif** ou **provisoire** (et pourquoi).
 

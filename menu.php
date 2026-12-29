@@ -21,13 +21,13 @@ if (!empty($on) && !empty($_SESSION['TourId'])) {
     $tdmItems = [
         ['Configuration', 'Configuration', $tdmRoot . 'preconfig.php', $tdmSetup],
         ['Composition des équipes', 'Équipes', $tdmRoot . 'equipes.php', $tdmPart],
+        ['Attribution des cibles', 'Cibles', $tdmRoot . 'cibles.php', $tdmQual],
         ['Greffe', 'Greffe', $tdmRoot . 'greffe.php', $tdmPart],
         ['Qualifications', 'Qualifications', $tdmRoot . 'qualif.php', $tdmQual],
         ['Répartition des poules', 'Répartition', $tdmRoot . 'repartition.php', $tdmQual],
         ['Validation qualif → poules', 'Validation', $CFG->ROOT_DIR . 'Modules/RoundRobin/AbsRobin.php?team=1', $tdmRobin],
         ['Poules', 'Poules', $tdmRoot . 'pools.php', $tdmRobinRead],
         ['Big Shoot Off', 'Big Shoot Off', $tdmRoot . 'bso.php', $tdmRobinRead],
-        ['Saisie BSO (téléphone)', 'Saisie BSO', $tdmRoot . 'bso-saisie.php', $tdmRobinRead],
         ['Écran BSO (public)', 'Écran BSO', $tdmRoot . 'bso-ecran.php', $tdmRobinRead],
         ['Résultats', 'Résultats', $tdmRoot . 'resultats.php', $tdmQual],
     ];
@@ -76,14 +76,17 @@ if (!empty($on) && !empty($_SESSION['TourId'])) {
     if ($tdmOn && empty($GLOBALS['_tdm_bar_done'])) {
         $GLOBALS['_tdm_bar_done'] = true;
         $tdmHtml = '<div id="tdm-bar">';
+        // Une flèche entre deux entrées : la barre se lit comme le déroulé de la manche.
+        $tdmLinks = [];
         foreach ($tdmItems as [, $short, $url, $allowed]) {
-            if ($allowed) $tdmHtml .= '<a href="' . htmlspecialchars($url) . '">' . htmlspecialchars($short) . '</a>';
+            if ($allowed) $tdmLinks[] = '<a href="' . htmlspecialchars($url) . '">' . htmlspecialchars($short) . '</a>';
         }
-        $tdmHtml .= '</div>';
+        $tdmHtml .= implode('<span class="tdm-sep" aria-hidden="true">→</span>', $tdmLinks) . '</div>';
         echo '<style>
 #tdm-bar{clear:both;background:var(--header-background,var(--header-dark));padding:2px 8px;display:flex;gap:2px;flex-wrap:wrap;align-items:center}
 #tdm-bar::before{content:"TDM";color:#F90A72;font-size:16px;font-weight:bold;padding:0 10px 0 4px;letter-spacing:3px;flex-shrink:0}
 #tdm-bar a{color:var(--row-main-text);font-size:12px;padding:3px 10px;border-radius:3px;text-decoration:none;white-space:nowrap}
+#tdm-bar .tdm-sep{color:var(--row-main-text);opacity:.6;font-size:12px}
 #tdm-bar a:hover{background:rgba(255,255,255,.15)}
 #tdm-bar a.tdm-cur{background:#F90A72;color:#FFFFFF;font-weight:bold}
 @media print{#tdm-bar{display:none}}
@@ -104,7 +107,7 @@ document.addEventListener("DOMContentLoaded",function(){
   });
 });
 })();</script>';
-        unset($tdmHtml);
+        unset($tdmHtml, $tdmLinks);
     }
     unset($tdmQual, $tdmRobin, $tdmRobinRead, $tdmSetup, $tdmPart, $tdmOn, $tdmRoot, $tdmItems);
 }

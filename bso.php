@@ -6,8 +6,10 @@
  * - équipes proposées par le classement des poules (1ers de poule ; poule
  *   unique : les deux premiers), modifiables avant confirmation (forfait) ;
  * - première cible : les équipes s'enchaînent, une cible chacune, toute la durée du BSO ;
- * - une fois confirmé : déroulé des volées, places acquises, liens vers la
- *   saisie (téléphone) et l'écran public.
+ * - une fois confirmé : saisie des volées dans la carte de la catégorie (score de
+ *   0 à 20 enregistré en quittant la case, égalités à trancher), places acquises et
+ *   lien vers l'écran public. Plusieurs personnes peuvent saisir : la page se met à
+ *   jour toutes les 3 s (bso-action.php). Utilisable aussi au téléphone (QR code).
  */
 require_once __DIR__ . '/lib/boot.php';
 require_once __DIR__ . '/lib/bsodb.php';
@@ -97,6 +99,8 @@ $host = strtolower(preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST'] ?? ''));
 $localHost = in_array($host, ['localhost', '127.0.0.1', '::1', '[::1]'], true);
 
 $PAGE_TITLE = 'TDM - Big Shoot Off';
+// IANSEO ne déclare pas de format mobile : sans cette ligne, un téléphone affiche la page en tout petit.
+$JS_SCRIPT = ['<meta name="viewport" content="width=device-width, initial-scale=1">'];
 include($CFG->DOCUMENT_PATH . 'Common/Templates/head.php');
 echo tdm_styles();
 ?>
@@ -106,13 +110,25 @@ echo tdm_styles();
 #tdm .slots .n { width:70px; color:var(--sous); font-size:12px; }
 #tdm select { padding:4px 6px; border:2px solid var(--bord); border-radius:8px; font-size:13px; min-width:240px; }
 #tdm .rounds { display:flex; gap:14px; flex-wrap:wrap; }
-#tdm .round { flex:1 1 240px; border:1px solid var(--bord); border-radius:6px; }
+#tdm .round { flex:1 1 300px; max-width:560px; border:1px solid var(--bord); border-radius:6px; }
 #tdm .round h4 { margin:0; padding:6px 10px; background:var(--bleu-clair); color:var(--bleu-fonce); font-size:13px; }
 #tdm .round h4 small { font-weight:normal; color:var(--gris); }
 #tdm .st { font-size:11px; font-weight:600; padding:1px 7px; border-radius:9px; white-space:nowrap; }
 #tdm .st.q { background:var(--ok-fond); color:var(--vert); }
 #tdm .st.e { background:var(--fond); color:var(--sous); }
 #tdm .st.p { background:var(--warn-fond); color:var(--orange); }
+#tdm .round.cur { border:2px solid var(--lien); }
+#tdm .round td.sc { width:78px; text-align:right; }
+#tdm .round input.score { width:66px; height:40px; font-size:20px; font-weight:700; text-align:center; border:2px solid var(--bord); border-radius:8px; }
+#tdm .round input.score:focus { border-color:var(--lien); outline:none; }
+#tdm .round input.saving { border-color:var(--orange); } #tdm .round input.saved { border-color:var(--vert); } #tdm .round input.err { border-color:var(--rouge); }
+#tdm .round .st { display:inline-block; margin-top:2px; }
+#tdm .round .err-msg { color:var(--rouge); font-weight:600; font-size:12px; padding:0 10px 8px; margin:0; }
+#tdm .tie { background:var(--warn-fond); padding:9px 10px; border-top:1px solid var(--bord); font-size:13px; }
+#tdm .tie .opts { display:flex; flex-wrap:wrap; gap:6px; margin-top:7px; align-items:center; }
+#tdm .tie .opts label { display:flex; gap:6px; align-items:center; width:100%; }
+#tdm .tie select { min-width:60px; }
+#tdm .tie button { padding:8px 12px; border-radius:10px; cursor:pointer; background:var(--carte); border:1px solid var(--lien); color:var(--lien); font-weight:700; }
 #tdm .places td.place { font-weight:bold; color:var(--lien); }
 #tdm .links { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
 #tdm .links form { margin:0; }
@@ -131,7 +147,7 @@ echo tdm_styles();
 <div id="tdm">
     <?= tdm_header('bso', 'Départage les 1ers de poule (poule unique : les deux premiers) par le Big Shoot Off.', [
         'Poules terminées : <b>confirmez les équipes</b> du BSO.',
-        'Saisissez les volées sur <b>Saisie BSO</b>, au téléphone (QR code) ou à l\'ordinateur.',
+        'Saisissez le <b>score de chaque équipe</b> dans la carte de sa catégorie : il s\'enregistre en quittant la case (ou Entrée).',
         'Affichez l\'<b>écran public</b> : il suit en direct.',
     ], 'Volées de 2 flèches (une par archer) en 40 s : toutes les équipes → 4 → 2 → finale.') ?>
 
@@ -157,9 +173,9 @@ echo tdm_styles();
             <?php if (!tdm_bso_enabled($ev)): ?>
                 <span class="tag">Sans BSO (poule unique)</span>
             <?php elseif ($state && $state['finished']): ?>
-                <span class="tag ok">BSO terminé</span>
+                <span class="tag ok" data-tag="<?= tdm_h($code) ?>">BSO terminé</span>
             <?php elseif ($state): ?>
-                <span class="tag">Volée <?= $state['current'] ?> en cours</span>
+                <span class="tag" data-tag="<?= tdm_h($code) ?>">Volée <?= $state['current'] ?> en cours</span>
             <?php elseif ($prop['ready']): ?>
                 <span class="tag warn">Équipes à confirmer</span>
             <?php else: ?>
@@ -224,7 +240,6 @@ echo tdm_styles();
                     plus les mêmes. Vérifiez et, si besoin, changez les équipes.</div>
             <?php endif; ?>
             <div class="links">
-                <a class="secondary" href="<?= tdm_h($TDM_ROOT . 'bso-saisie.php?ev=' . rawurlencode($code)) ?>">Saisie BSO</a>
                 <a class="secondary" href="<?= tdm_h($TDM_ROOT . 'bso-ecran.php?ev=' . rawurlencode($code)) ?>" target="_blank">Écran public</a>
                 <?php if ($canWrite): ?>
                     <a class="secondary" href="<?= tdm_h($TDM_ROOT . 'bso.php?edit=' . rawurlencode($code) . '#ev-' . $code) ?>">Changer les équipes</a>
@@ -242,53 +257,20 @@ echo tdm_styles();
             </div>
 
             <details class="phone">
-                <summary>Ouvrir la saisie sur un téléphone (QR code)</summary>
+                <summary>Saisir depuis un téléphone (QR code)</summary>
                 <?php if ($localHost): ?>
                     <div class="msg warn">Vous êtes sur « <?= tdm_h($host) ?> » : un téléphone ne peut pas joindre cette adresse.
                         Ouvrez IANSEO avec l'adresse réseau de l'ordinateur (par exemple http://192.168.x.x/) pour obtenir un QR code utilisable.</div>
-                <?php else: $u = tdm_device_url('bso-saisie.php', $code); ?>
+                <?php else: $u = tdm_device_url('bso.php', $code); ?>
                     <div class="qr"><div class="qrbox"><?= tdm_qr_svg($u) ?></div>
-                        <div><b>Scannez avec le téléphone</b> (même réseau Wi-Fi) : il ouvre la compétition puis la saisie
+                        <div><b>Scannez avec le téléphone</b> (même réseau Wi-Fi) : il ouvre la compétition puis cette page, sur
                             <?= tdm_h($ev->Name) ?>.<br><small><a href="<?= tdm_h($u) ?>" target="_blank"><?= tdm_h($u) ?></a></small><br><br>
                             Écran public sur un autre appareil :<br><small><a href="<?= tdm_h(tdm_device_url('bso-ecran.php', $code)) ?>" target="_blank"><?= tdm_h(tdm_device_url('bso-ecran.php', $code)) ?></a></small></div>
                     </div>
                 <?php endif; ?>
             </details>
 
-            <div class="rounds">
-                <?php foreach ($state['rounds'] as $rd): ?>
-                <div class="round">
-                    <h4>Volée <?= $rd['round'] ?> <small>— <?= tdm_h($rd['label']) ?></small></h4>
-                    <table class="list">
-                        <tr><th class="num">Cible</th><th>Équipe</th><th class="num">Score</th><th></th></tr>
-                        <?php foreach ($rd['rows'] as $row):
-                            $pending = false;
-                            foreach ($rd['pending'] as $p) if (in_array($row['key'], $p, true)) $pending = true; ?>
-                        <tr>
-                            <td class="num"><?= tdm_h($row['target'] ?? '') ?></td>
-                            <td class="team"><?= tdm_h($row['name']) ?></td>
-                            <td class="num"><?= $row['score'] === null ? '—' : $row['score'] ?></td>
-                            <td><?php if ($pending): ?><span class="st p">égalité à trancher</span>
-                                <?php elseif ($row['status'] === 'q'): ?><span class="st q"><?= $rd['qualifiers'] === 1 ? 'vainqueur' : 'qualifiée' ?></span>
-                                <?php elseif ($row['status'] === 'e'): ?><span class="st e"><?= $row['rank'] ?>e</span>
-                                <?php endif; ?></td>
-                        </tr>
-                        <?php endforeach; ?>
-                    </table>
-                </div>
-                <?php endforeach; ?>
-                <?php if ($state['places']): ?>
-                <div class="round places">
-                    <h4>Places acquises</h4>
-                    <table class="list">
-                        <?php foreach ($state['places'] as $p): ?>
-                        <tr><td class="num place"><?= $p['place'] ?></td><td class="team"><?= tdm_h($p['name']) ?></td>
-                            <td class="num"><?= tdm_points(true, $p['place'], 1) ?> pts</td></tr>
-                        <?php endforeach; ?>
-                    </table>
-                </div>
-                <?php endif; ?>
-            </div>
+            <div class="rounds" data-bso="<?= tdm_h($code) ?>" data-state="<?= tdm_h(json_encode($state, JSON_UNESCAPED_UNICODE)) ?>"></div>
         <?php endif; ?>
             <?php endif; ?>
         </div>
@@ -296,5 +278,156 @@ echo tdm_styles();
     <?php endforeach; ?>
     <?= tdm_footer() ?>
 </div>
+<script>
+(function () {
+    var URL = <?= json_encode($TDM_ROOT . 'bso-action.php') ?>, TOKEN = <?= json_encode(tdm_token()) ?>;
+    var CAN_WRITE = <?= $canWrite ? 'true' : 'false' ?>;
+    var POINTS = <?= json_encode(array_map(fn($p) => tdm_points(true, $p, 1), array_combine(range(1, 32), range(1, 32)))) ?>;
+    var boxes = {}, busy = 0, drawing = false;
+
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+    function post(data) {
+        var body = new URLSearchParams();
+        body.append('tdm_token', TOKEN);
+        Object.keys(data).forEach(function (k) {
+            if (typeof data[k] === 'object') Object.keys(data[k]).forEach(function (kk) { body.append(k + '[' + kk + ']', data[k][kk]); });
+            else body.append(k, data[k]);
+        });
+        busy++;
+        return fetch(URL, {method: 'POST', body: body, credentials: 'same-origin'}).then(function (r) { return r.json(); })
+            .finally(function () { busy--; });
+    }
+
+    function roundHtml(rd, state) {
+        var pend = {};
+        rd.pending.forEach(function (g) { g.forEach(function (k) { pend[k] = true; }); });
+        var h = '<div class="round' + (!state.finished && rd.round === state.current ? ' cur' : '') + '"><h4>Volée ' + rd.round + ' <small>— ' + esc(rd.label) + '</small></h4>'
+            + '<table class="list"><tr><th class="num">Cible</th><th>Équipe</th><th class="num">Score</th></tr>';
+        rd.byTarget.forEach(function (r) {
+            var st = pend[r.key] ? '<span class="st p">égalité à trancher</span>'
+                : r.status === 'q' ? '<span class="st q">' + (rd.qualifiers === 1 ? 'vainqueur' : 'qualifiée') + '</span>'
+                : r.status === 'e' ? '<span class="st e">' + r.rank + 'e</span>' : '';
+            var v = r.score == null ? '' : r.score;
+            h += '<tr><td class="num">' + esc(r.target) + '</td><td class="team">' + esc(r.name) + (st ? '<br>' + st : '') + '</td><td class="num sc">'
+                + (CAN_WRITE ? '<input class="score" type="number" inputmode="numeric" min="0" max="20" data-r="' + rd.round + '" data-key="' + esc(r.key)
+                    + '" value="' + v + '" aria-label="Score de ' + esc(r.name) + ', volée ' + rd.round + '">' : (v === '' ? '—' : v)) + '</td></tr>';
+        });
+        h += '</table><p class="err-msg" role="alert" data-msg="' + rd.round + '" hidden></p>';
+        rd.pending.forEach(function (g) {
+            var names = {}, score = null;
+            rd.rows.forEach(function (r) { if (g.indexOf(r.key) >= 0) { names[r.key] = r.name; score = r.score; } });
+            h += '<div class="tie" data-r="' + rd.round + '" data-keys="' + esc(g.join(',')) + '"><b>Égalité à ' + score + '</b> : qui est devant ? Flèche la plus près du centre, sinon barrage.';
+            if (CAN_WRITE) {
+                h += '<div class="opts">';
+                if (g.length === 2) g.forEach(function (k) { h += '<button type="button" data-first="' + esc(k) + '">' + esc(names[k]) + '</button>'; });
+                else {
+                    g.forEach(function (k) {
+                        h += '<label><select data-key="' + esc(k) + '"><option value=""></option>';
+                        for (var i = 1; i <= g.length; i++) h += '<option value="' + i + '">' + i + '</option>';
+                        h += '</select> ' + esc(names[k]) + '</label>';
+                    });
+                    h += '<button type="button" data-order="1">Valider l\'ordre</button>';
+                }
+                h += '</div>';
+            }
+            h += '</div>';
+        });
+        return h + '</div>';
+    }
+
+    // Dessine une catégorie sans perdre une saisie en cours : les cases pas encore enregistrées gardent leur valeur,
+    // la case active garde le curseur. Un ordre de départage à moitié choisi retarde le dessin.
+    function draw(ev, force) {
+        var b = boxes[ev], s = b.state, a = document.activeElement, focus = null, keep = [];
+        if (busy) return;
+        if (!force && [].some.call(b.el.querySelectorAll('.tie select'), function (x) { return x === a || x.value; })) return;
+        b.el.querySelectorAll('input.score').forEach(function (i) {
+            var id = i.dataset.r + '|' + i.dataset.key;
+            if (i.value !== i.defaultValue) keep.push([id, i.value, i.classList.contains('err')]);
+            if (i === a) focus = id;
+        });
+        var h = s.rounds.map(function (r) { return roundHtml(r, s); }).join('');
+        if (s.places.length) {
+            h += '<div class="round places"><h4>Places acquises</h4><table class="list">' + s.places.map(function (p) {
+                return '<tr><td class="num place">' + p.place + '</td><td class="team">' + esc(p.name) + '</td><td class="num">' + (POINTS[p.place] || 0) + ' pts</td></tr>';
+            }).join('') + '</table></div>';
+        }
+        drawing = true;
+        b.el.innerHTML = h || '<p class="help">Ce BSO a été supprimé : rechargez la page.</p>';
+        b.el.querySelectorAll('input.score').forEach(function (i) {
+            var id = i.dataset.r + '|' + i.dataset.key;
+            keep.forEach(function (k) { if (k[0] === id) { i.value = k[1]; if (k[2]) i.classList.add('err'); } });
+            if (id === focus) i.focus({preventScroll: true});
+        });
+        drawing = false;
+        b.drawn = s.stamp;
+        var tag = document.querySelector('[data-tag="' + CSS.escape(ev) + '"]');
+        if (tag) { tag.textContent = s.finished ? 'BSO terminé' : 'Volée ' + s.current + ' en cours'; tag.className = 'tag' + (s.finished ? ' ok' : ''); }
+    }
+
+    function say(ev, r, text) {
+        var p = boxes[ev].el.querySelector('[data-msg="' + r + '"]');
+        if (p) { p.textContent = text; p.hidden = !text; }
+    }
+    function save(inp) {
+        var ev = inp.closest('[data-bso]').dataset.bso, v = inp.value.trim(), r = inp.dataset.r;
+        if (drawing || (v === inp.defaultValue && !inp.validity.badInput) || inp.dataset.sent === v) return;
+        inp.classList.remove('err', 'saved');
+        if (inp.validity.badInput || (v !== '' && (!/^\d+$/.test(v) || +v > 20))) { inp.classList.add('err'); say(ev, r, 'Score de 0 à 20.'); return; }
+        inp.dataset.sent = v; inp.classList.add('saving');
+        function fail(text) { delete inp.dataset.sent; inp.classList.remove('saving'); inp.classList.add('err'); say(ev, r, text); }
+        post({act: 'score', ev: ev, round: r, key: inp.dataset.key, score: v}).then(function (d) {
+            if (d.error) { fail(d.msg); return; }
+            delete inp.dataset.sent;
+            inp.defaultValue = v; inp.classList.remove('saving'); inp.classList.add('saved'); say(ev, r, '');
+            boxes[ev].state = d.state; draw(ev);
+        }).catch(function () { fail('Réseau indisponible : score pas enregistré. Revenez dans la case et validez de nouveau.'); });
+    }
+
+    document.querySelectorAll('[data-bso]').forEach(function (el) {
+        var ev = el.dataset.bso;
+        boxes[ev] = {el: el, state: JSON.parse(el.dataset.state)};
+        draw(ev);
+        ['change', 'focusout'].forEach(function (n) {
+            el.addEventListener(n, function (e) { if (e.target.classList.contains('score')) save(e.target); });
+        });
+        // Entrée : enregistre et passe à la case suivante.
+        el.addEventListener('keydown', function (e) {
+            if (e.key !== 'Enter' || !e.target.classList.contains('score')) return;
+            e.preventDefault();
+            var all = [].slice.call(el.querySelectorAll('.score')), next = all[all.indexOf(e.target) + 1];
+            if (next) { next.focus(); next.select(); } else e.target.blur();
+        });
+        el.addEventListener('click', function (e) {
+            var b = e.target.closest('.tie button'); if (!b) return;
+            var tie = b.closest('.tie'), order = {};
+            if (b.dataset.first) tie.dataset.keys.split(',').forEach(function (k) { order[k] = k === b.dataset.first ? 1 : 2; });
+            else tie.querySelectorAll('select').forEach(function (x) { order[x.dataset.key] = x.value; });
+            post({act: 'order', ev: ev, round: tie.dataset.r, order: order}).then(function (d) {
+                if (d.error) { say(ev, tie.dataset.r, d.msg); return; }
+                boxes[ev].state = d.state; draw(ev, true);
+            }).catch(function () { say(ev, tie.dataset.r, 'Réseau indisponible : départage pas enregistré.'); });
+        });
+    });
+
+    var codes = Object.keys(boxes);
+    if (codes.length) {
+        setInterval(function () {
+            if (busy || document.hidden) return;
+            fetch(URL + '?act=states', {credentials: 'same-origin'}).then(function (r) { return r.json(); }).then(function (d) {
+                if (busy || d.error) return; // une saisie est partie entre-temps : sa réponse est plus récente
+                codes.forEach(function (ev) {
+                    if (!d.states[ev]) return;
+                    boxes[ev].state = d.states[ev];
+                    if (boxes[ev].drawn !== d.states[ev].stamp) draw(ev);
+                });
+            }).catch(function () {});
+        }, 3000);
+    }
+    // Adresse avec une catégorie (QR code du téléphone) : aller à sa carte.
+    var want = new URLSearchParams(location.search).get('ev'), card = want && document.getElementById('ev-' + want);
+    if (card && !location.hash) card.scrollIntoView();
+})();
+</script>
 <?php
 include($CFG->DOCUMENT_PATH . 'Common/Templates/tail.php');
